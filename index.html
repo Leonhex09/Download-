@@ -1,0 +1,1319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Stream Zone — SteveStores (SS) · Holiday Release</title>
+<meta name="description" content="Download Stream Zone UG 9.1.0 APK directly from SteveStores (SS). Official holiday release by Steve." />
+<meta name="theme-color" content="#0a0f0d" />
+
+<style>
+  :root {
+    --pine-900: #07100c;
+    --pine-800: #0b1712;
+    --pine-700: #102019;
+    --pine-600: #173026;
+
+    --frost: #e8f1ec;
+    --frost-dim: #b8c7bf;
+    --mist: #7d9188;
+
+    --gold: #e8b84b;
+    --gold-soft: #f2d68a;
+    --berry: #d94452;
+    --berry-soft: #f07a86;
+    --pine-glow: #4ade80;
+
+    --line: rgba(232,241,236,.08);
+    --line-strong: rgba(232,241,236,.16);
+
+    --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    --serif: "Instrument Serif", "Iowan Old Style", Georgia, serif;
+    --mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, monospace;
+
+    --ease: cubic-bezier(.22,1,.36,1);
+    --radius: 20px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--pine-900);
+    color: var(--frost);
+    font-family: var(--sans);
+    min-height: 100vh;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+    position: relative;
+  }
+
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background:
+      radial-gradient(1000px 600px at 12% -8%, rgba(232,184,75,.10), transparent 55%),
+      radial-gradient(900px 600px at 95% 15%, rgba(217,68,82,.08), transparent 55%),
+      radial-gradient(800px 700px at 50% 115%, rgba(74,222,128,.06), transparent 55%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  #snow {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  #fire {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 2;
+    mix-blend-mode: screen;
+  }
+
+  .progress {
+    position: fixed;
+    top: 0; left: 0;
+    height: 2px;
+    width: 0;
+    background: linear-gradient(90deg, var(--berry), var(--gold), var(--pine-glow));
+    z-index: 100;
+    transition: width .1s linear;
+  }
+
+  .wrap {
+    position: relative;
+    z-index: 3;
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 32px 22px 120px;
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(16px);
+    transition: opacity .7s var(--ease), transform .7s var(--ease);
+  }
+  .reveal.in { opacity: 1; transform: none; }
+
+  /* ── Header ───────────────────────────────────────────── */
+  header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 18px;
+    background: rgba(11,23,18,.72);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    margin-bottom: 28px;
+    position: relative;
+    overflow: hidden;
+  }
+  header::after {
+    content: "";
+    position: absolute;
+    left: 0; right: 0; bottom: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(232,184,75,.35), transparent);
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    text-decoration: none;
+    color: inherit;
+  }
+
+  /* ── The new SS logo mark ────────────────────────────── */
+  .ss-mark {
+    width: 46px;
+    height: 46px;
+    flex-shrink: 0;
+    position: relative;
+    display: grid;
+    place-items: center;
+  }
+  .ss-mark svg { width: 100%; height: 100%; overflow: visible; }
+
+  .ss-mark .hex {
+    fill: url(#ssGrad);
+    stroke: rgba(232,184,75,.55);
+    stroke-width: 1.2;
+    filter: drop-shadow(0 2px 8px rgba(0,0,0,.5));
+  }
+  .ss-mark .ring {
+    fill: none;
+    stroke: rgba(232,184,75,.35);
+    stroke-width: 1;
+    stroke-dasharray: 2 3;
+  }
+  .ss-mark .letter {
+    font-family: var(--serif);
+    font-size: 22px;
+    font-weight: 400;
+    font-style: italic;
+    fill: var(--gold-soft);
+    letter-spacing: -1px;
+    filter: drop-shadow(0 0 3px rgba(232,184,75,.5));
+  }
+  .ss-mark .spark {
+    fill: var(--berry);
+    filter: drop-shadow(0 0 4px var(--berry));
+  }
+  .ss-mark .spark-inner {
+    fill: #fff;
+  }
+
+  .brand h1 { font-size: 1rem; font-weight: 700; letter-spacing: .2px; }
+  .brand small {
+    display: block;
+    font-family: var(--mono);
+    font-size: 0.6rem;
+    color: var(--gold);
+    letter-spacing: 1.6px;
+    text-transform: uppercase;
+    margin-top: 1px;
+  }
+
+  .status {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-family: var(--mono);
+    font-size: 0.62rem;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    color: var(--pine-glow);
+    padding: 5px 11px;
+    border-radius: 999px;
+    background: rgba(74,222,128,.06);
+    border: 1px solid rgba(74,222,128,.28);
+  }
+  .dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--pine-glow);
+    box-shadow: 0 0 8px var(--pine-glow);
+    animation: pulse 2s ease-in-out infinite;
+  }
+  @keyframes pulse { 50% { opacity: .35; } }
+
+  /* ── Holiday banner ──────────────────────────────────── */
+  .banner {
+    display: none;
+    align-items: center;
+    gap: 14px;
+    padding: 16px 18px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, rgba(74,222,128,.09), rgba(232,184,75,.07));
+    border: 1px solid rgba(232,184,75,.3);
+    margin-bottom: 22px;
+    font-family: var(--serif);
+    font-size: 1rem;
+    line-height: 1.4;
+    color: var(--frost);
+    animation: slide .4s var(--ease);
+    position: relative;
+    overflow: hidden;
+  }
+  .banner::before {
+    content: "";
+    position: absolute;
+    top: 0; left: -40%;
+    width: 40%; height: 100%;
+    background: linear-gradient(100deg, transparent, rgba(232,241,236,.06), transparent);
+    animation: sheen 2.4s var(--ease) .3s;
+  }
+  .banner.show { display: flex; }
+  .banner .snowflake {
+    font-size: 1.5rem;
+    filter: drop-shadow(0 0 8px rgba(232,184,75,.6));
+  }
+  .banner strong {
+    display: block;
+    font-weight: 600;
+    color: var(--gold-soft);
+    font-style: italic;
+    margin-bottom: 1px;
+  }
+  .banner span {
+    font-family: var(--sans);
+    font-size: 0.78rem;
+    color: var(--frost-dim);
+    font-style: normal;
+  }
+  @keyframes slide { from { opacity: 0; transform: translateY(-10px); } }
+  @keyframes sheen { to { left: 140%; } }
+
+  /* ── Card ────────────────────────────────────────────── */
+  .card {
+    background: linear-gradient(180deg, rgba(16,32,25,.78), rgba(11,23,18,.88));
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 28px;
+    margin-bottom: 18px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 1px 0 rgba(232,241,236,.04) inset, 0 24px 60px rgba(0,0,0,.5);
+  }
+  .card::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(232,184,75,.45), transparent);
+  }
+
+  /* ── Hero ────────────────────────────────────────────── */
+  .hero { display: flex; align-items: center; gap: 20px; margin-bottom: 26px; }
+
+  .app-icon {
+    width: 84px; height: 84px;
+    border-radius: 20px;
+    flex-shrink: 0;
+    background: #131a30;
+    border: 1px solid rgba(255,59,92,.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    box-shadow: 0 0 24px rgba(255,59,92,.18), inset 0 0 16px rgba(0,0,0,.5);
+    transition: transform .5s var(--ease);
+    position: relative;
+  }
+  .app-icon::after {
+    content: "";
+    position: absolute;
+    top: -2px; right: -2px;
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    background: var(--pine-glow);
+    box-shadow: 0 0 10px var(--pine-glow);
+    border: 2px solid var(--pine-800);
+  }
+  .app-icon:hover { transform: scale(1.05) rotate(-2deg); }
+
+  .play {
+    width: 22px; height: 22px;
+    border-radius: 50%;
+    background: #ff2440;
+    display: grid;
+    place-items: center;
+    box-shadow: 0 0 10px rgba(255,36,64,.7);
+  }
+  .play::after {
+    content: "";
+    border-top: 4px solid transparent;
+    border-bottom: 4px solid transparent;
+    border-left: 7px solid #131a30;
+    margin-left: 2px;
+  }
+
+  .app-icon-text { display: flex; flex-direction: column; line-height: 1; }
+  .app-icon-text .s {
+    font-size: 0.44rem;
+    font-weight: 700;
+    letter-spacing: .8px;
+    color: #ff5b6e;
+    text-transform: uppercase;
+  }
+  .app-icon-text .b {
+    font-size: 0.82rem;
+    font-weight: 900;
+    letter-spacing: .3px;
+    color: #ff2440;
+    text-transform: uppercase;
+  }
+
+  .hero h2 {
+    font-family: var(--serif);
+    font-size: 2rem;
+    font-weight: 400;
+    letter-spacing: -.5px;
+    line-height: 1.05;
+    margin-bottom: 6px;
+  }
+  .hero h2 em { font-style: italic; color: var(--gold-soft); }
+  .hero .dev {
+    font-family: var(--mono);
+    font-size: 0.66rem;
+    color: var(--mist);
+    letter-spacing: .8px;
+    margin-bottom: 12px;
+  }
+
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chip {
+    font-family: var(--mono);
+    font-size: 0.6rem;
+    letter-spacing: .6px;
+    padding: 4px 10px;
+    border-radius: 6px;
+    background: rgba(232,241,236,.04);
+    border: 1px solid var(--line-strong);
+    color: var(--frost-dim);
+  }
+  .chip.green { color: var(--pine-glow); border-color: rgba(74,222,128,.3); background: rgba(74,222,128,.05); }
+  .chip.gold  { color: var(--gold);  border-color: rgba(232,184,75,.35); background: rgba(232,184,75,.06); }
+  .chip.berry { color: var(--berry-soft); border-color: rgba(217,68,82,.35); background: rgba(217,68,82,.06); }
+
+  /* ── Actions ─────────────────────────────────────────── */
+  .actions {
+    display: grid;
+    grid-template-columns: 1.7fr 1fr;
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+  @media (max-width: 520px) { .actions { grid-template-columns: 1fr; } }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 15px 20px;
+    border-radius: 12px;
+    font-family: var(--sans);
+    font-weight: 600;
+    font-size: 0.85rem;
+    letter-spacing: .2px;
+    text-decoration: none;
+    cursor: pointer;
+    border: none;
+    transition: transform .2s var(--ease), box-shadow .25s var(--ease), background .2s, border-color .2s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .btn-primary {
+    background: linear-gradient(135deg, #d94452, #b33440);
+    color: #fff;
+    box-shadow: 0 8px 28px rgba(217,68,82,.35), inset 0 1px 0 rgba(255,255,255,.15);
+  }
+  .btn-primary::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, transparent 40%, rgba(232,184,75,.2) 100%);
+    opacity: 0;
+    transition: opacity .3s;
+  }
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 36px rgba(217,68,82,.55), inset 0 1px 0 rgba(255,255,255,.2);
+  }
+  .btn-primary:hover::before { opacity: 1; }
+
+  .btn-ghost {
+    background: rgba(232,184,75,.06);
+    color: var(--gold);
+    border: 1px solid rgba(232,184,75,.35);
+  }
+  .btn-ghost:hover {
+    background: rgba(232,184,75,.14);
+    border-color: rgba(232,184,75,.55);
+    transform: translateY(-2px);
+  }
+
+  /* ── Specs ───────────────────────────────────────────── */
+  .specs {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    padding-top: 20px;
+    border-top: 1px solid var(--line);
+  }
+  @media (max-width: 520px) { .specs { grid-template-columns: repeat(2, 1fr); } }
+
+  .spec {
+    padding: 12px 8px;
+    text-align: center;
+    border-radius: 10px;
+    background: rgba(7,16,12,.55);
+    border: 1px solid var(--line);
+    transition: border-color .25s, transform .25s var(--ease);
+  }
+  .spec:hover { border-color: rgba(232,184,75,.3); transform: translateY(-1px); }
+  .spec span {
+    display: block;
+    font-family: var(--mono);
+    font-size: 0.55rem;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    color: var(--mist);
+  }
+  .spec strong {
+    display: block;
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    color: var(--frost);
+    margin-top: 4px;
+    font-weight: 600;
+  }
+
+  /* ── Checksum ────────────────────────────────────────── */
+  .hash {
+    margin-top: 16px;
+    padding: 14px 16px;
+    border-radius: 12px;
+    background: rgba(7,16,12,.65);
+    border: 1px solid rgba(232,184,75,.16);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+  .hash code {
+    font-family: var(--mono);
+    font-size: 0.66rem;
+    color: var(--frost-dim);
+    word-break: break-all;
+    flex: 1 1 240px;
+    line-height: 1.55;
+  }
+  .hash code b { color: var(--gold); font-weight: 700; margin-right: 6px; }
+  .copy {
+    font-family: var(--mono);
+    font-size: 0.62rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--gold);
+    background: rgba(232,184,75,.06);
+    border: 1px solid rgba(232,184,75,.32);
+    border-radius: 8px;
+    padding: 7px 12px;
+    cursor: pointer;
+    transition: background .2s, border-color .2s;
+  }
+  .copy:hover { background: rgba(232,184,75,.16); border-color: rgba(232,184,75,.55); }
+
+  /* ── Owner card — rebuilt as a founder badge ─────────── */
+  .owner-card {
+    background:
+      radial-gradient(600px 200px at 0% 0%, rgba(232,184,75,.08), transparent 60%),
+      radial-gradient(500px 200px at 100% 100%, rgba(74,222,128,.06), transparent 60%),
+      linear-gradient(135deg, rgba(23,48,38,.7), rgba(16,32,25,.85));
+    border: 1px solid rgba(232,184,75,.22);
+    padding: 0;
+  }
+
+  .owner-badge {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 22px;
+    padding: 28px;
+    position: relative;
+  }
+
+  @media (max-width: 560px) {
+    .owner-badge {
+      grid-template-columns: 1fr;
+      gap: 18px;
+      text-align: center;
+    }
+  }
+
+  /* The founder seal — layered emblem */
+  .seal {
+    width: 96px;
+    height: 96px;
+    position: relative;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    margin: 0 auto;
+  }
+  .seal svg { width: 100%; height: 100%; overflow: visible; }
+
+  .seal .outer-ring {
+    fill: none;
+    stroke: rgba(232,184,75,.5);
+    stroke-width: 1.2;
+  }
+  .seal .dashed-ring {
+    fill: none;
+    stroke: rgba(232,184,75,.28);
+    stroke-width: 1;
+    stroke-dasharray: 3 4;
+    transform-origin: center;
+    animation: sealRotate 40s linear infinite;
+  }
+  .seal .disc {
+    fill: url(#sealGrad);
+    stroke: rgba(232,184,75,.6);
+    stroke-width: 1.5;
+  }
+  .seal .monogram {
+    font-family: var(--serif);
+    font-size: 34px;
+    font-weight: 400;
+    font-style: italic;
+    fill: var(--gold-soft);
+    letter-spacing: -3px;
+    filter: drop-shadow(0 0 4px rgba(232,184,75,.6));
+  }
+  .seal .star {
+    fill: var(--berry);
+    filter: drop-shadow(0 0 5px var(--berry));
+  }
+  .seal .star-core { fill: #fff; }
+
+  @keyframes sealRotate {
+    to { transform: rotate(360deg); }
+  }
+
+  /* Founder text block */
+  .owner-text { min-width: 0; }
+
+  .owner-text .eyebrow {
+    font-family: var(--mono);
+    font-size: 0.58rem;
+    letter-spacing: 1.8px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .owner-text .eyebrow::before,
+  .owner-text .eyebrow::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(232,184,75,.4), transparent);
+    max-width: 40px;
+  }
+  @media (max-width: 560px) {
+    .owner-text .eyebrow { justify-content: center; }
+  }
+
+  .owner-text h3 {
+    font-family: var(--serif);
+    font-size: 1.8rem;
+    font-weight: 400;
+    letter-spacing: -.5px;
+    line-height: 1.05;
+    margin-bottom: 6px;
+    color: var(--frost);
+  }
+  .owner-text h3 em {
+    font-style: italic;
+    color: var(--gold-soft);
+  }
+
+  .owner-text .role {
+    font-size: 0.82rem;
+    color: var(--frost-dim);
+    line-height: 1.5;
+    margin-bottom: 12px;
+  }
+
+  .owner-text .role strong {
+    color: var(--frost);
+    font-weight: 600;
+  }
+
+  .verified-line {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: var(--mono);
+    font-size: 0.6rem;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    color: var(--pine-glow);
+    padding: 5px 10px;
+    border-radius: 999px;
+    background: rgba(74,222,128,.06);
+    border: 1px solid rgba(74,222,128,.28);
+  }
+  .verified-line .vtick {
+    width: 14px; height: 14px;
+    border-radius: 50%;
+    background: var(--pine-glow);
+    color: var(--pine-900);
+    font-size: 0.58rem;
+    font-weight: 900;
+    display: inline-grid;
+    place-items: center;
+  }
+
+  /* Right column — signature */
+  .signature {
+    text-align: right;
+    padding-left: 20px;
+    border-left: 1px dashed rgba(232,184,75,.25);
+  }
+  .signature .name {
+    font-family: var(--serif);
+    font-size: 1.4rem;
+    font-style: italic;
+    color: var(--gold-soft);
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+  .signature .caption {
+    font-family: var(--mono);
+    font-size: 0.55rem;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+    color: var(--mist);
+  }
+  @media (max-width: 560px) {
+    .signature {
+      text-align: center;
+      padding-left: 0;
+      padding-top: 16px;
+      border-left: none;
+      border-top: 1px dashed rgba(232,184,75,.25);
+    }
+  }
+
+  /* ── Section title ───────────────────────────────────── */
+  .stitle {
+    font-family: var(--serif);
+    font-size: 1.15rem;
+    font-weight: 400;
+    letter-spacing: -.2px;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--frost);
+  }
+  .stitle::before {
+    content: "";
+    width: 18px;
+    height: 1px;
+    background: var(--gold);
+    flex-shrink: 0;
+  }
+  .stitle em { font-style: italic; color: var(--gold-soft); }
+
+  .lead { font-size: 0.9rem; color: var(--frost-dim); margin-bottom: 16px; line-height: 1.6; }
+  .lead strong { color: var(--frost); font-weight: 600; }
+
+  .list {
+    list-style: none;
+    display: grid;
+    gap: 9px;
+    font-size: 0.84rem;
+    color: var(--frost-dim);
+  }
+  .list li { display: flex; align-items: flex-start; gap: 12px; line-height: 1.5; }
+  .list li::before {
+    content: "";
+    width: 5px; height: 5px;
+    border-radius: 50%;
+    background: var(--gold);
+    box-shadow: 0 0 6px var(--gold);
+    margin-top: 8px;
+    flex-shrink: 0;
+  }
+
+  /* ── Steps ───────────────────────────────────────────── */
+  .steps { display: grid; gap: 10px; }
+  .step {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 16px;
+    border-radius: 12px;
+    background: rgba(7,16,12,.55);
+    border: 1px solid var(--line);
+    font-size: 0.84rem;
+    color: var(--frost-dim);
+    transition: border-color .25s, background .25s;
+  }
+  .step:hover { border-color: rgba(232,184,75,.22); background: rgba(7,16,12,.75); }
+  .num {
+    font-family: var(--serif);
+    font-size: 1rem;
+    font-style: italic;
+    color: var(--gold);
+    width: 32px; height: 32px;
+    border-radius: 9px;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    background: rgba(232,184,75,.06);
+    border: 1px solid rgba(232,184,75,.25);
+  }
+  .step strong { color: var(--frost); font-weight: 600; }
+  .step code {
+    font-family: var(--mono);
+    font-size: 0.76rem;
+    color: var(--gold-soft);
+    background: rgba(232,184,75,.06);
+    padding: 1px 5px;
+    border-radius: 4px;
+  }
+
+  /* ── Footer ──────────────────────────────────────────── */
+  footer {
+    text-align: center;
+    margin-top: 40px;
+    padding-top: 28px;
+    border-top: 1px solid var(--line);
+    font-family: var(--serif);
+    font-size: 0.9rem;
+    font-style: italic;
+    color: var(--mist);
+  }
+  footer .sig {
+    display: block;
+    font-family: var(--mono);
+    font-size: 0.6rem;
+    font-style: normal;
+    letter-spacing: 1.6px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-top: 8px;
+  }
+
+  /* ── Toast ───────────────────────────────────────────── */
+  .toast {
+    position: fixed;
+    left: 50%;
+    bottom: 28px;
+    transform: translateX(-50%) translateY(80px);
+    padding: 13px 20px;
+    border-radius: 12px;
+    background: rgba(16,32,25,.95);
+    border: 1px solid rgba(232,184,75,.4);
+    color: var(--frost);
+    font-family: var(--sans);
+    font-size: 0.8rem;
+    box-shadow: 0 0 32px rgba(232,184,75,.18), 0 12px 32px rgba(0,0,0,.5);
+    opacity: 0;
+    pointer-events: none;
+    transition: all .35s var(--ease);
+    z-index: 200;
+    max-width: 92vw;
+    text-align: center;
+    backdrop-filter: blur(12px);
+  }
+  .toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+
+  @media (prefers-reduced-motion: reduce) {
+    #snow, #fire { display: none; }
+    .reveal { transition: none; }
+    .banner::before, .seal .dashed-ring { animation: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Shared SVG gradients -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="ssGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1a2b22"/>
+      <stop offset="100%" stop-color="#0a1510"/>
+    </linearGradient>
+    <linearGradient id="sealGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1e3329"/>
+      <stop offset="55%" stop-color="#102019"/>
+      <stop offset="100%" stop-color="#0a1510"/>
+    </linearGradient>
+    <radialGradient id="sealGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#e8b84b" stop-opacity=".25"/>
+      <stop offset="100%" stop-color="#e8b84b" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+</svg>
+
+<div class="progress" id="progress"></div>
+<canvas id="snow" aria-hidden="true"></canvas>
+<canvas id="fire" aria-hidden="true"></canvas>
+
+<div class="wrap">
+
+  <header class="reveal">
+    <a class="brand" href="#">
+      <div class="ss-mark" aria-label="SteveStores logo">
+        <svg viewBox="0 0 46 46">
+          <!-- Hex frame -->
+          <path class="hex" d="M23 2 L41 12 L41 34 L23 44 L5 34 L5 12 Z"/>
+          <!-- Inner dashed ring -->
+          <circle class="ring" cx="23" cy="23" r="15"/>
+          <!-- SS monogram in serif italic -->
+          <text class="letter" x="23" y="29" text-anchor="middle">SS</text>
+          <!-- Berry spark, top-right -->
+          <circle class="spark" cx="38" cy="9" r="2.6"/>
+          <circle class="spark-inner" cx="38" cy="9" r="1"/>
+        </svg>
+      </div>
+      <div>
+        <h1>SteveStores</h1>
+        <small>Holiday Release Node</small>
+      </div>
+    </a>
+    <span class="status"><span class="dot"></span>Online</span>
+  </header>
+
+  <div class="banner" id="banner">
+    <span class="snowflake">❄</span>
+    <div>
+      <strong>Happy holidays, from Steve.</strong>
+      <span>Your Stream Zone APK download has begun.</span>
+    </div>
+  </div>
+
+  <section class="card reveal">
+    <div class="hero">
+      <div class="app-icon" aria-hidden="true">
+        <div class="play"></div>
+        <div class="app-icon-text">
+          <span class="s">Stream</span>
+          <span class="b">Zone</span>
+        </div>
+      </div>
+      <div>
+        <h2>Stream <em>Zone</em></h2>
+        <div class="dev">UG 9.1.0 // STEVESTORES RELEASE V1</div>
+        <div class="chips">
+          <span class="chip green">SHA-256 VERIFIED</span>
+          <span class="chip gold">WINTER EDITION</span>
+          <span class="chip berry">ANDROID</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="actions">
+      <a
+        href="https://github.com/Leonhex09/Download-/releases/download/V1/Stream.Zone.UG_9.1.0.apk"
+        download="Stream.Zone.UG_9.1.0.apk"
+        class="btn btn-primary"
+        id="downloadBtn"
+      >
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        Download APK
+      </a>
+
+      <button type="button" class="btn btn-ghost" id="shareBtn">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+        Share Link
+      </button>
+    </div>
+
+    <div class="specs">
+      <div class="spec"><span>Build</span><strong>UG 9.1.0</strong></div>
+      <div class="spec"><span>Release</span><strong>V1</strong></div>
+      <div class="spec"><span>Updated</span><strong>DEC 2026</strong></div>
+      <div class="spec"><span>Source</span><strong>SS HUB</strong></div>
+    </div>
+
+    <div class="hash">
+      <code><b>SHA-256</b>28067c1c96033b0dc5da66eb4f49d80bce1e7331d1d7cea2e13a025838f44db0</code>
+      <button type="button" class="copy" id="copyHash">Copy Hash</button>
+    </div>
+  </section>
+
+  <!-- Rebuilt Owner Card -->
+  <section class="owner-card reveal">
+    <div class="owner-badge">
+      <!-- Founder seal -->
+      <div class="seal" aria-hidden="true">
+        <svg viewBox="0 0 96 96">
+          <!-- Soft glow behind -->
+          <circle cx="48" cy="48" r="46" fill="url(#sealGlow)"/>
+          <!-- Outer solid ring -->
+          <circle class="outer-ring" cx="48" cy="48" r="44"/>
+          <!-- Rotating dashed ring -->
+          <circle class="dashed-ring" cx="48" cy="48" r="39"/>
+          <!-- Inner disc -->
+          <circle class="disc" cx="48" cy="48" r="33"/>
+          <!-- Monogram -->
+          <text class="monogram" x="48" y="60" text-anchor="middle">SS</text>
+          <!-- Berry star, top -->
+          <circle class="star" cx="48" cy="9" r="2.4"/>
+          <circle class="star-core" cx="48" cy="9" r="0.9"/>
+        </svg>
+      </div>
+
+      <!-- Founder identity -->
+      <div class="owner-text">
+        <div class="eyebrow">Founder &amp; Host</div>
+        <h3>Steve <em>—</em> SteveStores</h3>
+        <p class="role">
+          Official holiday release, hosted directly by <strong>Steve</strong>. Share this page on your Status so friends can grab the verified APK safely.
+        </p>
+        <span class="verified-line">
+          <span class="vtick">✓</span>
+          Verified Publisher
+        </span>
+      </div>
+
+      <!-- Signature block -->
+      <div class="signature">
+        <div class="name">Steve</div>
+        <div class="caption">Est. SS · 2026</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="card reveal">
+    <div class="stitle">About <em>Stream Zone</em></div>
+    <p class="lead">
+      Get <strong>Stream.Zone.UG_9.1.0.apk</strong> directly from <strong>SteveStores</strong> — no ad redirects, one tap to download, verified and hosted by Steve.
+    </p>
+    <ul class="list">
+      <li>Direct download from the SteveStores release node — no trackers, no redirects</li>
+      <li>SHA-256 integrity hash included for verification</li>
+      <li>Ready to share on WhatsApp &amp; social Status</li>
+    </ul>
+  </section>
+
+  <section class="card reveal">
+    <div class="stitle">How to <em>install</em></div>
+    <div class="steps">
+      <div class="step">
+        <span class="num">i</span>
+        <span>Tap <strong>Download APK</strong> to save <code>Stream.Zone.UG_9.1.0.apk</code>.</span>
+      </div>
+      <div class="step">
+        <span class="num">ii</span>
+        <span>Open the downloaded file from your browser or File Manager.</span>
+      </div>
+      <div class="step">
+        <span class="num">iii</span>
+        <span>Allow <strong>Install from Unknown Sources</strong> if asked, then tap <strong>Install</strong>.</span>
+      </div>
+    </div>
+  </section>
+
+  <footer class="reveal">
+    Wishing you a quiet, warm holiday.
+    <span class="sig">© 2026 SteveStores · Hosted by Steve</span>
+  </footer>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+  const toast = document.getElementById('toast');
+  const banner = document.getElementById('banner');
+  const progress = document.getElementById('progress');
+  const downloadBtn = document.getElementById('downloadBtn');
+  const shareBtn = document.getElementById('shareBtn');
+  const copyHash = document.getElementById('copyHash');
+  const hashText = '28067c1c96033b0dc5da66eb4f49d80bce1e7331d1d7cea2e13a025838f44db0';
+
+  let toastTimer;
+  function showToast(msg, ms = 3600) {
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toast.classList.remove('show'), ms);
+  }
+
+  async function copy(text, msg) {
+    try {
+      await navigator.clipboard.writeText(text);
+      showToast(msg);
+    } catch {
+      const t = document.createElement('textarea');
+      t.value = text;
+      document.body.appendChild(t);
+      t.select();
+      document.execCommand('copy');
+      t.remove();
+      showToast(msg);
+    }
+  }
+
+  downloadBtn.addEventListener('click', () => {
+    banner.classList.add('show');
+    showToast('❄ Happy holidays — download started.', 4200);
+  });
+
+  copyHash.addEventListener('click', () => copy(hashText, 'SHA-256 copied to clipboard.'));
+
+  shareBtn.addEventListener('click', async () => {
+    const data = {
+      title: 'Stream Zone — SteveStores (SS)',
+      text: 'Download Stream Zone (UG 9.1.0) directly from SteveStores:',
+      url: location.href
+    };
+    if (navigator.share) {
+      try { await navigator.share(data); return; } catch { return; }
+    }
+    copy(location.href, 'Link copied — paste it on your Status.');
+  });
+
+  addEventListener('scroll', () => {
+    const h = document.documentElement.scrollHeight - innerHeight;
+    progress.style.width = (h > 0 ? (scrollY / h) * 100 : 0) + '%';
+  }, { passive: true });
+
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) {
+      if (e.isIntersecting) {
+        e.target.classList.add('in');
+        io.unobserve(e.target);
+      }
+    }
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  /* ── Shared scene state ──────────────────────────────── */
+  const scene = {
+    w: innerWidth,
+    h: innerHeight,
+    dpr: Math.min(devicePixelRatio || 1, 2),
+    time: 0
+  };
+
+  /* ── Snowfall ─────────────────────────────────────────── */
+  (function snowfall() {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    const canvas = document.getElementById('snow');
+    const ctx = canvas.getContext('2d');
+    let flakes = [];
+    let raf;
+
+    function resize() {
+      canvas.width = scene.w * scene.dpr;
+      canvas.height = scene.h * scene.dpr;
+      canvas.style.width = scene.w + 'px';
+      canvas.style.height = scene.h + 'px';
+      ctx.setTransform(scene.dpr, 0, 0, scene.dpr, 0, 0);
+      build();
+    }
+
+    function build() {
+      const count = Math.min(90, Math.max(40, Math.round((scene.w * scene.h) / 22000)));
+      flakes = [];
+      for (let i = 0; i < count; i++) {
+        const depth = Math.random();
+        flakes.push({
+          x: Math.random() * scene.w,
+          y: Math.random() * scene.h,
+          r: 0.6 + depth * 1.9,
+          vy: 0.25 + depth * 0.85,
+          drift: (Math.random() - 0.5) * 0.35,
+          sway: Math.random() * Math.PI * 2,
+          swayAmp: 0.15 + depth * 0.45,
+          swaySpeed: 0.004 + Math.random() * 0.006,
+          alpha: 0.25 + depth * 0.55
+        });
+      }
+    }
+
+    function tick() {
+      ctx.clearRect(0, 0, scene.w, scene.h);
+
+      const fireZoneBase = scene.h * 0.78;
+
+      for (const f of flakes) {
+        f.sway += f.swaySpeed;
+        f.y += f.vy;
+        f.x += f.drift + Math.sin(f.sway) * f.swayAmp;
+
+        const flameLine = fireZoneBase + Math.sin(f.x * 0.02 + scene.time * 2) * 14;
+        const inFire = f.y > flameLine;
+
+        if (inFire) {
+          f.r *= 0.92;
+          f.alpha *= 0.88;
+          f.vy += 0.02;
+          if (f.r < 0.15 || f.alpha < 0.03) {
+            f.y = -4;
+            f.x = Math.random() * scene.w;
+            f.r = 0.6 + Math.random() * 1.9;
+            f.alpha = 0.25 + Math.random() * 0.55;
+            f.vy = 0.25 + Math.random() * 0.85;
+          }
+        }
+
+        if (f.y - f.r > scene.h) {
+          f.y = -f.r;
+          f.x = Math.random() * scene.w;
+        }
+        if (f.x < -f.r) f.x = scene.w + f.r;
+        if (f.x > scene.w + f.r) f.x = -f.r;
+
+        if (f.r <= 0.1) continue;
+
+        ctx.beginPath();
+        ctx.fillStyle = `rgba(232,241,236,${f.alpha})`;
+        ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      raf = requestAnimationFrame(tick);
+    }
+
+    window._snowResize = resize;
+    resize();
+    raf = requestAnimationFrame(tick);
+  })();
+
+  /* ── Heavy Fire ───────────────────────────────────────── */
+  (function fire() {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    const canvas = document.getElementById('fire');
+    const ctx = canvas.getContext('2d');
+    let raf;
+
+    const embers = [];
+    const MAX_EMBERS = 220;
+
+    function resize() {
+      canvas.width = scene.w * scene.dpr;
+      canvas.height = scene.h * scene.dpr;
+      canvas.style.width = scene.w + 'px';
+      canvas.style.height = scene.h + 'px';
+      ctx.setTransform(scene.dpr, 0, 0, scene.dpr, 0, 0);
+    }
+
+    function spawnEmber() {
+      if (embers.length >= MAX_EMBERS) return;
+      const x = Math.random() * scene.w;
+      embers.push({
+        x,
+        y: scene.h + 8,
+        vx: (Math.random() - 0.5) * 1.6,
+        vy: -(1.2 + Math.random() * 2.4),
+        r: 0.8 + Math.random() * 2.2,
+        life: 1,
+        decay: 0.004 + Math.random() * 0.008,
+        hue: 12 + Math.random() * 34,
+        swirl: Math.random() * Math.PI * 2,
+        swirlAmp: 0.2 + Math.random() * 0.8
+      });
+    }
+
+    function drawFlames(t) {
+      const baseY = scene.h;
+      const layers = 4;
+
+      for (let layer = 0; layer < layers; layer++) {
+        const depth = layer / (layers - 1);
+        const height = 90 + depth * 130;
+        const alpha  = 0.10 + depth * 0.14;
+        const speed  = 1.4 - depth * 0.4;
+        const freq   = 0.012 + depth * 0.006;
+
+        ctx.beginPath();
+        ctx.moveTo(0, baseY);
+
+        for (let x = 0; x <= scene.w; x += 8) {
+          const wave =
+            Math.sin(x * freq + t * speed + layer * 1.7) * (0.5 + depth * 0.6) +
+            Math.sin(x * freq * 2.3 - t * speed * 1.6) * (0.25 + depth * 0.4) +
+            Math.sin(x * freq * 0.6 + t * speed * 0.7) * (0.3 + depth * 0.3);
+
+          const y = baseY - height + wave * (10 + depth * 26);
+          ctx.lineTo(x, y);
+        }
+        ctx.lineTo(scene.w, baseY);
+        ctx.closePath();
+
+        const g = ctx.createLinearGradient(0, baseY - height, 0, baseY);
+        g.addColorStop(0,    `rgba(255, 210, 90, ${alpha * 1.3})`);
+        g.addColorStop(0.35, `rgba(255, 130, 40, ${alpha * 1.2})`);
+        g.addColorStop(0.7,  `rgba(220, 60, 25, ${alpha})`);
+        g.addColorStop(1,    `rgba(120, 20, 10, ${alpha * 0.6})`);
+        ctx.fillStyle = g;
+        ctx.fill();
+      }
+
+      const core = ctx.createLinearGradient(0, baseY - 60, 0, baseY);
+      core.addColorStop(0, 'rgba(255, 170, 70, 0)');
+      core.addColorStop(1, 'rgba(255, 220, 120, 0.28)');
+      ctx.fillStyle = core;
+      ctx.fillRect(0, baseY - 60, scene.w, 60);
+    }
+
+    function tick() {
+      ctx.clearRect(0, 0, scene.w, scene.h);
+
+      const t = scene.time;
+      drawFlames(t);
+
+      for (let i = 0; i < 3; i++) spawnEmber();
+
+      for (let i = embers.length - 1; i >= 0; i--) {
+        const e = embers[i];
+        e.swirl += 0.06;
+        e.x += e.vx + Math.sin(e.swirl) * e.swirlAmp;
+        e.y += e.vy;
+        e.vy *= 0.996;
+        e.life -= e.decay;
+        e.r *= 0.995;
+
+        if (e.life <= 0 || e.y < scene.h * 0.35) {
+          embers.splice(i, 1);
+          continue;
+        }
+
+        const a = e.life * 0.85;
+        const flicker = 0.75 + Math.sin(e.swirl * 3.1) * 0.25;
+
+        ctx.beginPath();
+        const grad = ctx.createRadialGradient(e.x, e.y, 0, e.x, e.y, e.r * 4);
+        grad.addColorStop(0, `hsla(${e.hue}, 100%, 65%, ${a * flicker})`);
+        grad.addColorStop(0.4, `hsla(${e.hue}, 100%, 55%, ${a * 0.4})`);
+        grad.addColorStop(1, `hsla(${e.hue}, 100%, 45%, 0)`);
+        ctx.fillStyle = grad;
+        ctx.arc(e.x, e.y, e.r * 4, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.beginPath();
+        ctx.fillStyle = `hsla(${e.hue + 18}, 100%, 85%, ${a})`;
+        ctx.arc(e.x, e.y, e.r * 0.7, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      raf = requestAnimationFrame(tick);
+    }
+
+    window._fireResize = resize;
+    resize();
+    raf = requestAnimationFrame(tick);
+  })();
+
+  (function clock() {
+    function step(now) {
+      scene.time = now / 1000;
+      requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  })();
+
+  let resizeTimer;
+  addEventListener('resize', () => {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(() => {
+      scene.w = innerWidth;
+      scene.h = innerHeight;
+      scene.dpr = Math.min(devicePixelRatio || 1, 2);
+      window._snowResize && window._snowResize();
+      window._fireResize && window._fireResize();
+    }, 120);
+  });
+</script>
+</body>
+</html>
